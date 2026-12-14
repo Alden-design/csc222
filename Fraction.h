@@ -9,4 +9,5 @@ public:
     Fraction();
     Fraction(int num, int den);
     Fraction(const string& text);
+    string to_string() const;
 };
