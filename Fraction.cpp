@@ -13,3 +13,13 @@ Fraction::Fraction(int num, int den) {
     denominator = den;
 }
 
+Fraction::Fraction(const string& text) {
+    string::size_type slash = text.find('/');
+    numerator = stoi(text.substr(0, slash));
+
+    if (slash == string::npos) {
+        denominator = 1;
+    } else {
+        denominator = stoi(text.substr(slash + 1));
+    }
+}
