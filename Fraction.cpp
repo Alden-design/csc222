@@ -28,3 +28,27 @@ string Fraction::to_string() const {
     return std::to_string(numerator) + "/" + std::to_string(denominator);
 }
 
+int gcd(int a, int b) {
+    a = abs(a);
+    b = abs(b);
+    while (b != 0) {
+        int remainder = a % b;
+        a = b;
+        b = remainder;
+    }
+    return a;
+}
+
+void Fraction::reduce() {
+    if (denominator == 0) {
+        throw invalid_argument("Denominator cannot be zero");
+    }
+    if (denominator < 0) {
+        numerator = -numerator;
+        denominator = -denominator;
+    }
+    int divisor = gcd(numerator, denominator);
+    numerator /= divisor;
+    denominator /= divisor;
+}
+
