@@ -23,3 +23,8 @@ Fraction::Fraction(const string& text) {
         denominator = stoi(text.substr(slash + 1));
     }
 }
+
+string Fraction::to_string() const {
+    return std::to_string(numerator) + "/" + std::to_string(denominator);
+}
+
