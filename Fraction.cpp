@@ -11,6 +11,7 @@ Fraction::Fraction() {
 Fraction::Fraction(int num, int den) {
     numerator = num;
     denominator = den;
+    reduce();
 }
 
 Fraction::Fraction(const string& text) {
@@ -22,9 +23,13 @@ Fraction::Fraction(const string& text) {
     } else {
         denominator = stoi(text.substr(slash + 1));
     }
+    reduce();
 }
 
 string Fraction::to_string() const {
+    if (denominator == 1) {
+        return std::to_string(numerator);
+    }
     return std::to_string(numerator) + "/" + std::to_string(denominator);
 }
 
